@@ -1,0 +1,3 @@
+{"imie":"Daniil","kierunek":"Informatyka"}
+{"imie":"Daniil","kierunek":"Informatyka"}
+{"imie":"Kacper","kierunek":"Dziennikarstwo"}

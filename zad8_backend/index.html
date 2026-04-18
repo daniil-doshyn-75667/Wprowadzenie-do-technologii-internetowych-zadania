@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie 8 - Backend</title>
+</head>
+<body>
+    <h2>Formularz testowy</h2>
+    
+    <form id="formularz">
+        <label>Imię: <input type="text" id="imie" required></label><br><br>
+        <label>Kierunek: <input type="text" id="kierunek" required></label><br><br>
+        <button type="submit">Wyślij (POST)</button>
+    </form>
+
+    <h3 id="potwierdzenie" style="color: green; margin-top: 20px;"></h3>
+
+    <script>
+        document.getElementById('formularz').addEventListener('submit', async function(event) {
+            event.preventDefault(); 
+            const dane = {
+                imie: document.getElementById('imie').value,
+                kierunek: document.getElementById('kierunek').value
+            };
+
+            const odpowiedz = await fetch('http://localhost:5000/api/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dane)
+            });
+
+            const wynik = await odpowiedz.json();
+            if (wynik.status === 'success') {
+                document.getElementById('potwierdzenie').innerText = "✅ Sukces: " + wynik.message;
+            }
+        });
+    </script>
+</body>
+</html>
